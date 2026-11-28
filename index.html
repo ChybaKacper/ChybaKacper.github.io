@@ -364,13 +364,7 @@
                 }, 2500);
             }
 
-            // 3. Licznik odwiedzin
-            const countEl = document.getElementById('visit-count');
-            const VISIT_KEY = 'kacper-visits';
-            let visits = 1;
-            try {
-                visits = (parseInt(localStorage.getItem(VISIT_KEY), 10) || 0) + 1;
-                localStorage.setItem(VISIT_KEY, String(visits));
+           
             } catch (e) {}
 
             if (countEl) {
