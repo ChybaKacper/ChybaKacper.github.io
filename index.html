@@ -6,10 +6,10 @@
     <title>Kacper</title>
     <meta name="description" content="Cześć! Jestem Kacper i lubię technologię :)">
 
-    <!-- Favicon (ikonka w karcie przeglądarki) -->
+    <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="avatar.jpeg">
 
-    <!-- Podgląd linku przy udostępnianiu (Open Graph) -->
+    <!-- Open Graph -->
     <meta property="og:title" content="Kacper">
     <meta property="og:description" content="Cześć! Jestem Kacper i lubię technologię :)">
     <meta property="og:url" content="https://chybakacper.github.io/">
@@ -30,6 +30,8 @@
             --btn-bg: #24242c;
             --btn-border: #32323e;
             --tag-bg: rgba(99, 102, 241, 0.15);
+            --glow: none;
+            --btn-glow: none;
         }
 
         body[data-theme="light"] {
@@ -43,6 +45,8 @@
             --btn-bg: #f0f0f4;
             --btn-border: #d4d4dc;
             --tag-bg: rgba(79, 70, 229, 0.1);
+            --glow: none;
+            --btn-glow: none;
         }
 
         body[data-theme="neon"] {
@@ -52,10 +56,12 @@
             --muted: #d8b4fe;
             --accent: #ec4899;
             --accent-soft: #f472b6;
-            --border: #3b1764;
+            --border: #581c87;
             --btn-bg: #22103d;
-            --btn-border: #581c87;
+            --btn-border: #701a75;
             --tag-bg: rgba(236, 72, 153, 0.18);
+            --glow: 0 0 28px rgba(236, 72, 153, 0.28), 0 0 60px rgba(168, 85, 247, 0.16);
+            --btn-glow: 0 0 16px rgba(236, 72, 153, 0.25);
         }
 
         * {
@@ -82,52 +88,67 @@
             width: 100%;
             background: var(--card);
             border-radius: 24px;
-            padding: 28px 24px 32px;
+            padding: 22px 24px 32px;
             text-align: center;
             border: 1px solid var(--border);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            transition: background-color 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), var(--glow);
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
         }
 
-        .top-bar {
+        /* Pasek ustawień na górze */
+        .top-settings {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 22px;
-        }
-
-        .theme-bar {
-            display: flex;
-            gap: 6px;
-        }
-
-        .theme-btn, .copy-btn {
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px;
             background: var(--btn-bg);
-            color: var(--text);
             border: 1px solid var(--btn-border);
-            padding: 6px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-            transition: all 0.2s ease;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: var(--btn-glow);
         }
 
-        .theme-btn:hover, .copy-btn:hover {
-            border-color: var(--accent);
-        }
-
-        .theme-btn.is-active {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-        }
-
-        .copy-btn {
-            padding: 6px 10px;
+        .theme-group {
             display: flex;
             align-items: center;
             gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .tool-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .top-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--btn-border);
+            padding: 6px 10px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .top-btn:hover {
+            border-color: var(--accent);
+            box-shadow: var(--btn-glow);
+        }
+
+        .top-btn.is-active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            box-shadow: var(--btn-glow);
         }
 
         .avatar {
@@ -137,7 +158,9 @@
             object-fit: cover;
             border: 3px solid var(--accent);
             margin-bottom: 14px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: zoom-in;
+            box-shadow: var(--btn-glow);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .avatar:hover {
@@ -172,6 +195,7 @@
             font-weight: 600;
             padding: 5px 11px;
             border-radius: 999px;
+            box-shadow: var(--btn-glow);
         }
 
         .links {
@@ -193,9 +217,10 @@
             font-weight: 600;
             font-size: 15px;
             border: 1px solid var(--btn-border);
-            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), 
-                        background-color 0.25s ease, 
-                        border-color 0.25s ease, 
+            box-shadow: var(--btn-glow);
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        background-color 0.25s ease,
+                        border-color 0.25s ease,
                         box-shadow 0.25s ease,
                         color 0.25s ease;
         }
@@ -208,7 +233,7 @@
         .btn:hover {
             transform: translateY(-3px) scale(1.02);
             color: #ffffff;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), var(--btn-glow);
         }
 
         .btn:hover i {
@@ -234,6 +259,42 @@
             border-color: #d62976;
         }
 
+        /* Podgląd awatara */
+        .avatar-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .avatar-modal.is-open {
+            display: flex;
+        }
+
+        .avatar-modal-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 16px;
+            max-width: 340px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--glow);
+        }
+
+        .avatar-modal-box img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
         .toast {
             position: fixed;
             bottom: 24px;
@@ -247,31 +308,77 @@
             font-weight: 600;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 120;
         }
 
         .toast.show {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
+
+        /* Skalowanie na małe ekrany */
+        @media (max-width: 380px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 16px 16px 24px;
+                border-radius: 20px;
+            }
+
+            .top-settings {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                margin-bottom: 18px;
+            }
+
+            .top-btn {
+                padding: 5px 8px;
+                font-size: 11.5px;
+            }
+
+            .avatar {
+                width: 82px;
+                height: 82px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .bio {
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="top-bar">
-            <div class="theme-bar">
-                <button type="button" class="theme-btn" data-set-theme="dark">Ciemny</button>
-                <button type="button" class="theme-btn" data-set-theme="light">Jasny</button>
-                <button type="button" class="theme-btn" data-set-theme="neon">Neon</button>
+        <div class="top-settings">
+            <div class="theme-group">
+                <button type="button" class="top-btn" data-theme-btn="dark">Ciemny</button>
+                <button type="button" class="top-btn" data-theme-btn="light">Jasny</button>
+                <button type="button" class="top-btn" data-theme-btn="neon">Neon</button>
             </div>
-            
-            <button type="button" class="copy-btn" id="copyLinkBtn" title="Kopiuj link do strony">
-                <i class="fa-solid fa-share-nodes"></i>
-            </button>
+            <div class="tool-group">
+                <button type="button" class="top-btn" id="openAvatarBtn" title="Podgląd awatara">
+                    <i class="fa-regular fa-image"></i>
+                </button>
+                <button type="button" class="top-btn" id="copyUrlBtn" title="Kopiuj link">
+                    <i class="fa-solid fa-link"></i>
+                </button>
+            </div>
         </div>
 
-        <img src="avatar.jpeg" alt="Kacper" class="avatar">
+        <img src="avatar.jpeg" alt="Kacper" class="avatar" id="avatarThumb" title="Kliknij, aby powiększyć">
 
         <h1>Kacper</h1>
 
@@ -299,64 +406,106 @@
         </div>
     </div>
 
-    <div class="toast" id="toast">Skopiowano link do schowka!</div>
+    <div class="avatar-modal" id="avatarModal">
+        <div class="avatar-modal-box">
+            <img src="avatar.jpeg" alt="Kacper">
+            <button type="button" class="top-btn" id="closeAvatarBtn">Zamknij</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toastBox">Skopiowano link do schowka!</div>
 
     <script>
-        (function () {
-            const KEY = 'kacper-theme';
-            const btns = document.querySelectorAll('[data-set-theme]');
+        document.addEventListener('DOMContentLoaded', function () {
+            const THEME_KEY = 'kacper-theme';
+            const themeBtns = document.querySelectorAll('[data-theme-btn]');
 
-            function setTheme(t) {
-                document.body.setAttribute('data-theme', t);
+            function applyTheme(theme) {
+                document.body.setAttribute('data-theme', theme);
                 try {
-                    localStorage.setItem(KEY, t);
+                    localStorage.setItem(THEME_KEY, theme);
                 } catch (e) {}
-                btns.forEach(b => b.classList.toggle('is-active', b.dataset.setTheme === t));
+                themeBtns.forEach(function (btn) {
+                    btn.classList.toggle('is-active', btn.getAttribute('data-theme-btn') === theme);
+                });
             }
 
-            let savedTheme = 'dark';
+            let initialTheme = 'dark';
             try {
-                savedTheme = localStorage.getItem(KEY) || 'dark';
+                initialTheme = localStorage.getItem(THEME_KEY) || 'dark';
             } catch (e) {}
-            setTheme(savedTheme);
+            applyTheme(initialTheme);
 
-            btns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
+            themeBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    applyTheme(btn.getAttribute('data-theme-btn'));
+                });
+            });
 
-            const copyBtn = document.getElementById('copyLinkBtn');
-            const toast = document.getElementById('toast');
-            let toastTimeout;
+            const toastBox = document.getElementById('toastBox');
+            let toastTimer;
 
-            if (copyBtn && toast) {
-                copyBtn.addEventListener('click', () => {
-                    const url = window.location.href;
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(url).then(showToast).catch(() => fallbackCopy(url));
+            function showToast() {
+                if (!toastBox) return;
+                toastBox.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastBox.classList.remove('show');
+                }, 2500);
+            }
+
+            const copyUrlBtn = document.getElementById('copyUrlBtn');
+            if (copyUrlBtn) {
+                copyUrlBtn.addEventListener('click', function () {
+                    const currentUrl = window.location.href;
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(currentUrl).then(showToast).catch(function () {
+                            legacyCopy(currentUrl);
+                        });
                     } else {
-                        fallbackCopy(url);
+                        legacyCopy(currentUrl);
                     }
                 });
             }
 
-            function fallbackCopy(text) {
-                const input = document.createElement('input');
-                input.value = text;
-                document.body.appendChild(input);
-                input.select();
+            function legacyCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
                 try {
                     document.execCommand('copy');
                     showToast();
                 } catch (e) {}
-                document.body.removeChild(input);
+                document.body.removeChild(ta);
             }
 
-            function showToast() {
-                toast.classList.add('show');
-                clearTimeout(toastTimeout);
-                toastTimeout = setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 2500);
+            const avatarModal = document.getElementById('avatarModal');
+            const openAvatarBtn = document.getElementById('openAvatarBtn');
+            const avatarThumb = document.getElementById('avatarThumb');
+            const closeAvatarBtn = document.getElementById('closeAvatarBtn');
+
+            function showAvatarModal() {
+                if (avatarModal) avatarModal.classList.add('is-open');
             }
-        })();
+
+            function hideAvatarModal() {
+                if (avatarModal) avatarModal.classList.remove('is-open');
+            }
+
+            if (openAvatarBtn) openAvatarBtn.addEventListener('click', showAvatarModal);
+            if (avatarThumb) avatarThumb.addEventListener('click', showAvatarModal);
+            if (closeAvatarBtn) closeAvatarBtn.addEventListener('click', hideAvatarModal);
+
+            if (avatarModal) {
+                avatarModal.addEventListener('click', function (e) {
+                    if (e.target === avatarModal) hideAvatarModal();
+                });
+            }
+        });
     </script>
 </body>
 </html>
