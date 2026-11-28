@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kacper</title>
+    <!-- Ikony Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
             --bg: #0d0d0f;
@@ -15,6 +17,7 @@
             --border: #2a2a35;
             --btn-bg: #24242c;
             --btn-border: #32323e;
+            --tag-bg: rgba(99, 102, 241, 0.15);
         }
 
         body[data-theme="light"] {
@@ -27,6 +30,7 @@
             --border: #dcdce2;
             --btn-bg: #f0f0f4;
             --btn-border: #d4d4dc;
+            --tag-bg: rgba(79, 70, 229, 0.1);
         }
 
         body[data-theme="neon"] {
@@ -39,6 +43,7 @@
             --border: #3b1764;
             --btn-bg: #22103d;
             --btn-border: #581c87;
+            --tag-bg: rgba(236, 72, 153, 0.18);
         }
 
         * {
@@ -56,27 +61,35 @@
             align-items: center;
             min-height: 100vh;
             padding: 20px;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         .container {
+            position: relative;
             max-width: 420px;
             width: 100%;
             background: var(--card);
             border-radius: 24px;
-            padding: 28px 24px 36px;
+            padding: 28px 24px 28px;
             text-align: center;
             border: 1px solid var(--border);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
         }
 
         .theme-bar {
             display: flex;
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 20px;
+            gap: 6px;
         }
 
-        .theme-btn {
+        .theme-btn, .copy-btn {
             background: var(--btn-bg);
             color: var(--text);
             border: 1px solid var(--btn-border);
@@ -85,6 +98,11 @@
             cursor: pointer;
             font-size: 13px;
             font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn:hover, .copy-btn:hover {
+            border-color: var(--accent);
         }
 
         .theme-btn.is-active {
@@ -93,13 +111,25 @@
             border-color: var(--accent);
         }
 
+        .copy-btn {
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
         .avatar {
             width: 96px;
             height: 96px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid var(--accent);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
         }
 
         h1 {
@@ -107,18 +137,29 @@
             margin-bottom: 6px;
         }
 
-        .location {
-            font-size: 13px;
-            color: var(--accent-soft);
-            font-weight: 600;
+        .bio {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.5;
             margin-bottom: 16px;
         }
 
-        .bio {
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.5;
-            margin-bottom: 28px;
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            background: var(--tag-bg);
+            color: var(--accent-soft);
+            border: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 999px;
         }
 
         .links {
@@ -128,7 +169,10 @@
         }
 
         .btn {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             text-decoration: none;
             color: var(--text);
             background: var(--btn-bg);
@@ -137,7 +181,26 @@
             font-weight: 600;
             font-size: 15px;
             border: 1px solid var(--btn-border);
-            transition: transform 0.2s, background 0.2s;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        background-color 0.25s ease, 
+                        border-color 0.25s ease, 
+                        box-shadow 0.25s ease,
+                        color 0.25s ease;
+        }
+
+        .btn i {
+            font-size: 18px;
+            transition: transform 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn:hover i {
+            transform: scale(1.15) rotate(-4deg);
         }
 
         .btn:active {
@@ -158,42 +221,161 @@
             background: #d62976;
             border-color: #d62976;
         }
+
+        .footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--accent);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="theme-bar">
-            <button type="button" class="theme-btn" data-set-theme="dark">Ciemny</button>
-            <button type="button" class="theme-btn" data-set-theme="light">Jasny</button>
-            <button type="button" class="theme-btn" data-set-theme="neon">Neon</button>
+        <div class="top-bar">
+            <div class="theme-bar">
+                <button type="button" class="theme-btn" data-set-theme="dark">Ciemny</button>
+                <button type="button" class="theme-btn" data-set-theme="light">Jasny</button>
+                <button type="button" class="theme-btn" data-set-theme="neon">Neon</button>
+            </div>
+            
+            <button type="button" class="copy-btn" id="copyLinkBtn" title="Kopiuj link do strony">
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
         </div>
 
         <img src="avatar.jpeg" alt="Kacper" class="avatar">
 
         <h1>Kacper</h1>
 
-        <p class="bio">Cześć! Jestem Kacper i lubię technologię:)</p>
+        <p class="bio">Cześć! Jestem Kacper i lubię technologię :)</p>
+
+        <div class="tags">
+            <span class="tag">💻 Technologia</span>
+            <span class="tag">📱 Gadżety</span>
+            <span class="tag">🤖 AI</span>
+        </div>
 
         <div class="links">
-            <a href="https://www.tiktok.com/@chyba_kacper333" target="_blank" class="btn tt">TikTok</a>
-            <a href="https://youtube.com/@kzcjec_333-u5x" target="_blank" class="btn yt">YouTube</a>
-            <a href="https://www.instagram.com/chyba.kacper?lqvp=MWQxd20xY2p3Y2ViYQ=" target="_blank" class="btn ig">Instagram</a>
+            <a href="https://www.tiktok.com/@chyba_kacper333" target="_blank" rel="noopener noreferrer" class="btn tt">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok</span>
+            </a>
+            <a href="https://youtube.com/@kzcjec_333-u5x" target="_blank" rel="noopener noreferrer" class="btn yt">
+                <i class="fa-brands fa-youtube"></i>
+                <span>YouTube</span>
+            </a>
+            <a href="https://www.instagram.com/chyba.kacper?lqvp=MWQxd20xY2p3Y2ViYQ=" target="_blank" rel="noopener noreferrer" class="btn ig">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <i class="fa-regular fa-eye"></i>
+            <span>Wyświetlenia: <strong id="visit-count">1</strong></span>
         </div>
     </div>
 
+    <div class="toast" id="toast">Skopiowano link do schowka!</div>
+
     <script>
         (function () {
+            // 1. Zapamiętywanie i zmiana motywu
             const KEY = 'kacper-theme';
             const btns = document.querySelectorAll('[data-set-theme]');
 
             function setTheme(t) {
                 document.body.setAttribute('data-theme', t);
-                localStorage.setItem(KEY, t);
+                try {
+                    localStorage.setItem(KEY, t);
+                } catch (e) {}
                 btns.forEach(b => b.classList.toggle('is-active', b.dataset.setTheme === t));
             }
 
-            setTheme(localStorage.getItem(KEY) || 'dark');
+            let savedTheme = 'dark';
+            try {
+                savedTheme = localStorage.getItem(KEY) || 'dark';
+            } catch (e) {}
+            setTheme(savedTheme);
+
             btns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
+
+            // 2. Przycisk kopiowania linku
+            const copyBtn = document.getElementById('copyLinkBtn');
+            const toast = document.getElementById('toast');
+            let toastTimeout;
+
+            if (copyBtn && toast) {
+                copyBtn.addEventListener('click', () => {
+                    const url = window.location.href;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(showToast).catch(() => fallbackCopy(url));
+                    } else {
+                        fallbackCopy(url);
+                    }
+                });
+            }
+
+            function fallbackCopy(text) {
+                const input = document.createElement('input');
+                input.value = text;
+                document.body.appendChild(input);
+                input.select();
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                } catch (e) {}
+                document.body.removeChild(input);
+            }
+
+            function showToast() {
+                toast.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            }
+
+            // 3. Licznik odwiedzin
+            const countEl = document.getElementById('visit-count');
+            const VISIT_KEY = 'kacper-visits';
+            let visits = 1;
+            try {
+                visits = (parseInt(localStorage.getItem(VISIT_KEY), 10) || 0) + 1;
+                localStorage.setItem(VISIT_KEY, String(visits));
+            } catch (e) {}
+
+            if (countEl) {
+                countEl.textContent = visits;
+            }
         })();
     </script>
 </body>
