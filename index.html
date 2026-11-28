@@ -66,7 +66,7 @@
             padding: 28px 24px 36px;
             text-align: center;
             border: 1px solid var(--border);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
         }
 
         .theme-bar {
@@ -144,9 +144,20 @@
             transform: scale(0.98);
         }
 
-        .btn.tt:hover { background: #ff0050; border-color: #ff0050; }
-        .btn.yt:hover { background: #ff0000; border-color: #ff0000; }
-        .btn.ig:hover { background: #d62976; border-color: #d62976; }
+        .btn.tt:hover {
+            background: #ff0050;
+            border-color: #ff0050;
+        }
+
+        .btn.yt:hover {
+            background: #ff0000;
+            border-color: #ff0000;
+        }
+
+        .btn.ig:hover {
+            background: #d62976;
+            border-color: #d62976;
+        }
     </style>
 </head>
 <body>
@@ -174,15 +185,16 @@
         (function () {
             const KEY = 'kacper-theme';
             const btns = document.querySelectorAll('[data-set-theme]');
+
             function setTheme(t) {
                 document.body.setAttribute('data-theme', t);
                 localStorage.setItem(KEY, t);
                 btns.forEach(b => b.classList.toggle('is-active', b.dataset.setTheme === t));
             }
+
             setTheme(localStorage.getItem(KEY) || 'dark');
             btns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
         })();
     </script>
 </body>
 </html>
-
