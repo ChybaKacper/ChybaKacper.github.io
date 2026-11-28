@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kacper</title>
+    <meta name="description" content="Cześć! Jestem Kacper i lubię technologię :)">
+
+    <!-- Favicon (ikonka w karcie przeglądarki) -->
+    <link rel="icon" type="image/jpeg" href="avatar.jpeg">
+
+    <!-- Podgląd linku przy udostępnianiu (Open Graph) -->
+    <meta property="og:title" content="Kacper">
+    <meta property="og:description" content="Cześć! Jestem Kacper i lubię technologię :)">
+    <meta property="og:url" content="https://chybakacper.github.io/">
+    <meta property="og:image" content="https://chybakacper.github.io/avatar.jpeg">
+    <meta property="og:type" content="website">
+
     <!-- Ikony Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -291,7 +303,6 @@
 
     <script>
         (function () {
-            // 1. Zapamiętywanie i zmiana motywu
             const KEY = 'kacper-theme';
             const btns = document.querySelectorAll('[data-set-theme]');
 
@@ -311,7 +322,6 @@
 
             btns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
 
-            // 2. Przycisk kopiowania linku
             const copyBtn = document.getElementById('copyLinkBtn');
             const toast = document.getElementById('toast');
             let toastTimeout;
