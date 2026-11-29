@@ -100,7 +100,7 @@
 
         .card-header {
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
         }
@@ -126,7 +126,35 @@
             box-shadow: var(--btn-glow);
         }
 
-        /* Wysuwane menu boczne w stylu GitHub drawer */
+        /* Plakietka passy (Streak) w prawym górnym rogu karty */
+        .streak-badge {
+            background: var(--btn-bg);
+            color: var(--text);
+            border: 1px solid var(--btn-border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: var(--btn-glow);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .streak-badge:hover {
+            transform: scale(1.04);
+            border-color: #f97316;
+        }
+
+        .streak-badge i {
+            color: #f97316;
+            font-size: 14px;
+            filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.45));
+        }
+
+        /* Wysuwane menu boczne */
         .drawer-backdrop {
             position: fixed;
             inset: 0;
@@ -344,6 +372,7 @@
         }
 
         .btn {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -510,6 +539,11 @@
             <button type="button" class="menu-trigger" id="openDrawerBtn" title="Otwórz menu" aria-label="Otwórz menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
+
+            <button type="button" class="streak-badge" id="streakBadge" title="Twoja passa odwiedzin">
+                <i class="fa-solid fa-fire"></i>
+                <span id="streakText">1 dzień</span>
+            </button>
         </div>
 
         <img src="avatar.jpeg" alt="Kacper" class="avatar" id="avatarThumb" title="Kliknij, aby powiększyć">
@@ -627,6 +661,72 @@
                 });
             });
 
+            // Passa odwiedzin (Streak)
+            const STREAK_KEY = 'kacper-streak';
+            const streakText = document.getElementById('streakText');
+            const streakBadge = document.getElementById('streakBadge');
+
+            function getDayString(dateObj) {
+                const y = dateObj.getFullYear();
+                const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+                const d = String(dateObj.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + d;
+            }
+
+            function formatDays(count) {
+                return count === 1 ? '1 dzień' : count + ' dni';
+            }
+
+            function initStreak() {
+                const now = new Date();
+                const todayStr = getDayString(now);
+                const yesterday = new Date(now);
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yesterdayStr = getDayString(yesterday);
+
+                let count = 1;
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
+                    if (saved && saved.lastDate) {
+                        if (saved.lastDate === todayStr) {
+                            count = saved.count || 1;
+                        } else if (saved.lastDate === yesterdayStr) {
+                            count = (saved.count || 1) + 1;
+                        } else {
+                            count = 1;
+                        }
+                    }
+                    localStorage.setItem(STREAK_KEY, JSON.stringify({ count: count, lastDate: todayStr }));
+                } catch (e) {}
+
+                if (streakText) {
+                    streakText.textContent = formatDays(count);
+                }
+                return count;
+            }
+
+            const currentStreak = initStreak();
+
+            // Toast powiadomień
+            const toastBox = document.getElementById('toastBox');
+            let toastTimer;
+
+            function showToast(message) {
+                if (!toastBox) return;
+                toastBox.textContent = message || 'Skopiowano link do schowka!';
+                toastBox.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastBox.classList.remove('show');
+                }, 2500);
+            }
+
+            if (streakBadge) {
+                streakBadge.addEventListener('click', function () {
+                    showToast('Twoja passa odwiedzin: ' + formatDays(currentStreak) + ' z rzędu 🔥');
+                });
+            }
+
             // Wysuwane menu boczne
             const sideDrawer = document.getElementById('sideDrawer');
             const drawerBackdrop = document.getElementById('drawerBackdrop');
@@ -647,25 +747,15 @@
             if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
             if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
 
-            // Toast kopiowania linku
-            const toastBox = document.getElementById('toastBox');
-            let toastTimer;
-
-            function showToast() {
-                if (!toastBox) return;
-                toastBox.classList.add('show');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(function () {
-                    toastBox.classList.remove('show');
-                }, 2500);
-            }
-
+            // Kopiowanie linku
             const copyUrlBtn = document.getElementById('copyUrlBtn');
             if (copyUrlBtn) {
                 copyUrlBtn.addEventListener('click', function () {
                     const currentUrl = window.location.href;
                     if (navigator.clipboard && window.isSecureContext) {
-                        navigator.clipboard.writeText(currentUrl).then(showToast).catch(function () {
+                        navigator.clipboard.writeText(currentUrl).then(function () {
+                            showToast('Skopiowano link do schowka!');
+                        }).catch(function () {
                             legacyCopy(currentUrl);
                         });
                     } else {
@@ -685,7 +775,7 @@
                 ta.select();
                 try {
                     document.execCommand('copy');
-                    showToast();
+                    showToast('Skopiowano link do schowka!');
                 } catch (e) {}
                 document.body.removeChild(ta);
             }
