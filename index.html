@@ -22,6 +22,7 @@
         :root {
             --bg: #0d0d0f;
             --card: #17171c;
+            --drawer: #131318;
             --text: #ffffff;
             --muted: #a1a1aa;
             --accent: #6366f1;
@@ -37,6 +38,7 @@
         body[data-theme="light"] {
             --bg: #f4f4f6;
             --card: #ffffff;
+            --drawer: #f8f8fa;
             --text: #111115;
             --muted: #52525b;
             --accent: #4f46e5;
@@ -52,6 +54,7 @@
         body[data-theme="neon"] {
             --bg: #090514;
             --card: #140b29;
+            --drawer: #100822;
             --text: #fdf4ff;
             --muted: #d8b4fe;
             --accent: #ec4899;
@@ -95,60 +98,196 @@
             transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
         }
 
-        /* Pasek ustawień na górze */
-        .top-settings {
+        .card-header {
             display: flex;
+            justify-content: flex-start;
             align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        .menu-trigger {
             background: var(--btn-bg);
-            border: 1px solid var(--btn-border);
-            border-radius: 14px;
-            margin-bottom: 22px;
-            box-shadow: var(--btn-glow);
-        }
-
-        .theme-group {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: wrap;
-        }
-
-        .tool-group {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-
-        .top-btn {
-            background: var(--card);
             color: var(--text);
             border: 1px solid var(--btn-border);
-            padding: 6px 10px;
-            border-radius: 9px;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
             cursor: pointer;
-            font-size: 12.5px;
-            font-weight: 600;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            font-size: 16px;
+            box-shadow: var(--btn-glow);
             transition: all 0.2s ease, box-shadow 0.25s ease;
         }
 
-        .top-btn:hover {
+        .menu-trigger:hover {
             border-color: var(--accent);
             box-shadow: var(--btn-glow);
         }
 
-        .top-btn.is-active {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
+        /* Wysuwane menu boczne w stylu GitHub drawer */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 90;
+        }
+
+        .drawer-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: min(300px, 84vw);
+            background: var(--drawer);
+            border-right: 1px solid var(--border);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            text-align: left;
+            transform: translateX(-100%);
+            box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55), var(--glow);
+            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .drawer.is-open {
+            transform: translateX(0);
+        }
+
+        .drawer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .drawer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .drawer-brand img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--accent);
+        }
+
+        .drawer-close {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid transparent;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .drawer-close:hover {
+            color: var(--text);
+            background: var(--btn-bg);
+            border-color: var(--btn-border);
+        }
+
+        .drawer-section-title {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 8px;
+            padding-left: 6px;
+        }
+
+        .drawer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .drawer-item {
+            position: relative;
+            width: 100%;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid transparent;
+            padding: 10px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .drawer-item i {
+            width: 18px;
+            text-align: center;
+            color: var(--muted);
+            transition: color 0.2s ease;
+        }
+
+        .drawer-item:hover {
+            background: var(--btn-bg);
+            border-color: var(--btn-border);
+        }
+
+        .drawer-item:hover i {
+            color: var(--accent-soft);
+        }
+
+        .drawer-item.is-active {
+            background: var(--btn-bg);
+            border-color: var(--btn-border);
+            color: var(--text);
             box-shadow: var(--btn-glow);
+        }
+
+        .drawer-item.is-active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 7px;
+            bottom: 7px;
+            width: 3px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .drawer-item.is-active i {
+            color: var(--accent-soft);
+        }
+
+        .drawer-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 2px 0;
         }
 
         .avatar {
@@ -268,7 +407,7 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            z-index: 100;
+            z-index: 110;
         }
 
         .avatar-modal.is-open {
@@ -295,6 +434,22 @@
             margin-bottom: 12px;
         }
 
+        .modal-close-btn {
+            background: var(--btn-bg);
+            color: var(--text);
+            border: 1px solid var(--btn-border);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            border-color: var(--accent);
+        }
+
         .toast {
             position: fixed;
             bottom: 24px;
@@ -309,6 +464,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s ease, transform 0.25s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), var(--btn-glow);
             z-index: 120;
         }
 
@@ -326,18 +482,6 @@
             .container {
                 padding: 16px 16px 24px;
                 border-radius: 20px;
-            }
-
-            .top-settings {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 6px;
-                margin-bottom: 18px;
-            }
-
-            .top-btn {
-                padding: 5px 8px;
-                font-size: 11.5px;
             }
 
             .avatar {
@@ -362,20 +506,10 @@
 </head>
 <body>
     <div class="container">
-        <div class="top-settings">
-            <div class="theme-group">
-                <button type="button" class="top-btn" data-theme-btn="dark">Ciemny</button>
-                <button type="button" class="top-btn" data-theme-btn="light">Jasny</button>
-                <button type="button" class="top-btn" data-theme-btn="neon">Neon</button>
-            </div>
-            <div class="tool-group">
-                <button type="button" class="top-btn" id="openAvatarBtn" title="Podgląd awatara">
-                    <i class="fa-regular fa-image"></i>
-                </button>
-                <button type="button" class="top-btn" id="copyUrlBtn" title="Kopiuj link">
-                    <i class="fa-solid fa-link"></i>
-                </button>
-            </div>
+        <div class="card-header">
+            <button type="button" class="menu-trigger" id="openDrawerBtn" title="Otwórz menu" aria-label="Otwórz menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
 
         <img src="avatar.jpeg" alt="Kacper" class="avatar" id="avatarThumb" title="Kliknij, aby powiększyć">
@@ -406,10 +540,61 @@
         </div>
     </div>
 
+    <!-- Tło przyciemnione pod menu boczne -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- Wysuwane menu boczne -->
+    <aside class="drawer" id="sideDrawer" aria-label="Menu opcji">
+        <div class="drawer-top">
+            <div class="drawer-brand">
+                <img src="avatar.jpeg" alt="Kacper">
+                <span>Kacper</span>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" title="Zamknij menu" aria-label="Zamknij menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div>
+            <div class="drawer-section-title">Motyw</div>
+            <div class="drawer-list">
+                <button type="button" class="drawer-item" data-theme-btn="dark">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Ciemny</span>
+                </button>
+                <button type="button" class="drawer-item" data-theme-btn="light">
+                    <i class="fa-solid fa-sun"></i>
+                    <span>Jasny</span>
+                </button>
+                <button type="button" class="drawer-item" data-theme-btn="neon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Neon</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="drawer-divider"></div>
+
+        <div>
+            <div class="drawer-section-title">Akcje</div>
+            <div class="drawer-list">
+                <button type="button" class="drawer-item" id="openAvatarBtn">
+                    <i class="fa-regular fa-image"></i>
+                    <span>Podgląd awatara</span>
+                </button>
+                <button type="button" class="drawer-item" id="copyUrlBtn">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Kopiuj link</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Modal podglądu awatara -->
     <div class="avatar-modal" id="avatarModal">
         <div class="avatar-modal-box">
             <img src="avatar.jpeg" alt="Kacper">
-            <button type="button" class="top-btn" id="closeAvatarBtn">Zamknij</button>
+            <button type="button" class="modal-close-btn" id="closeAvatarBtn">Zamknij</button>
         </div>
     </div>
 
@@ -442,6 +627,27 @@
                 });
             });
 
+            // Wysuwane menu boczne
+            const sideDrawer = document.getElementById('sideDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+            function openDrawer() {
+                if (sideDrawer) sideDrawer.classList.add('is-open');
+                if (drawerBackdrop) drawerBackdrop.classList.add('is-open');
+            }
+
+            function closeDrawer() {
+                if (sideDrawer) sideDrawer.classList.remove('is-open');
+                if (drawerBackdrop) drawerBackdrop.classList.remove('is-open');
+            }
+
+            if (openDrawerBtn) openDrawerBtn.addEventListener('click', openDrawer);
+            if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+            if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+
+            // Toast kopiowania linku
             const toastBox = document.getElementById('toastBox');
             let toastTimer;
 
@@ -465,6 +671,7 @@
                     } else {
                         legacyCopy(currentUrl);
                     }
+                    closeDrawer();
                 });
             }
 
@@ -483,12 +690,14 @@
                 document.body.removeChild(ta);
             }
 
+            // Podgląd awatara
             const avatarModal = document.getElementById('avatarModal');
             const openAvatarBtn = document.getElementById('openAvatarBtn');
             const avatarThumb = document.getElementById('avatarThumb');
             const closeAvatarBtn = document.getElementById('closeAvatarBtn');
 
             function showAvatarModal() {
+                closeDrawer();
                 if (avatarModal) avatarModal.classList.add('is-open');
             }
 
@@ -505,6 +714,13 @@
                     if (e.target === avatarModal) hideAvatarModal();
                 });
             }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    hideAvatarModal();
+                    closeDrawer();
+                }
+            });
         });
     </script>
 </body>
