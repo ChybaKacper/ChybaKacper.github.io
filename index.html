@@ -358,16 +358,6 @@ fetch('https://raw.githubusercontent.com/ChybaKacper/ChybaKacper.github.io/main/
     })
     .catch(() => {});
 </script>
-<script>
-document.querySelectorAll('.tags span').forEach(tag => {
-    const word = tag.textContent.trim().split(' ').pop();
-    tag.style.cursor = 'pointer';
-    tag.setAttribute('role', 'link');
-    tag.tabIndex = 0;
-    const go = () => window.open('https://www.tiktok.com/search?q=' + encodeURIComponent(word), '_blank', 'noopener');
-    tag.addEventListener('click', go);
-    tag.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-});
-</script>
+
 </body>
 </html>
