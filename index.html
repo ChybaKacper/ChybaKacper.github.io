@@ -1,817 +1,332 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kacper</title>
-    <meta name="description" content="Cześć! Jestem Kacper i lubię technologię :)">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kacper</title>
+<meta name="description" content="Cześć! Jestem Kacper i lubię technologię :)">
+<link rel="icon" type="image/jpeg" href="avatar.jpeg">
+<meta property="og:title" content="Kacper">
+<meta property="og:description" content="Cześć! Jestem Kacper i lubię technologię :)">
+<meta property="og:url" content="https://chybakacper.github.io/">
+<meta property="og:image" content="https://chybakacper.github.io/avatar.jpeg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root { --bg:#16181d; --text:#eceae6; --muted:#9d9fa8; --line:#32353e; --accent:#8fa8ff; }
+body[data-theme="light"] { --bg:#fbfbf9; --text:#1c1d21; --muted:#63656d; --line:#dedfda; --accent:#2b47c9; }
+body[data-theme="neon"] { --bg:#140a24; --text:#f8efff; --muted:#bda6d6; --line:#3d2560; --accent:#ff5fb0; }
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/jpeg" href="avatar.jpeg">
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+    background:var(--bg); color:var(--text);
+    font-family:"Bricolage Grotesque", system-ui, sans-serif;
+    min-height:100vh; padding:56px 24px 32px;
+}
+main { max-width:400px; margin:0 auto; }
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Kacper">
-    <meta property="og:description" content="Cześć! Jestem Kacper i lubię technologię :)">
-    <meta property="og:url" content="https://chybakacper.github.io/">
-    <meta property="og:image" content="https://chybakacper.github.io/avatar.jpeg">
-    <meta property="og:type" content="website">
+.photo { background:none; border:0; cursor:zoom-in; display:block; margin-bottom:20px; }
+.photo img { width:120px; height:120px; object-fit:cover; border-radius:28px; display:block; transform:rotate(-3deg); }
 
-    <!-- Ikony Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        :root {
-            --bg: #0d0d0f;
-            --card: #17171c;
-            --drawer: #131318;
-            --text: #ffffff;
-            --muted: #a1a1aa;
-            --accent: #6366f1;
-            --accent-soft: #818cf8;
-            --border: #2a2a35;
-            --btn-bg: #24242c;
-            --btn-border: #32323e;
-            --tag-bg: rgba(99, 102, 241, 0.15);
-            --glow: none;
-            --btn-glow: none;
-        }
+h1 { font-size:52px; font-weight:800; line-height:1; letter-spacing:-0.02em; margin-bottom:14px; }
+p { font-size:18px; line-height:1.5; }
+.about { color:var(--muted); margin-top:6px; }
 
-        body[data-theme="light"] {
-            --bg: #f4f4f6;
-            --card: #ffffff;
-            --drawer: #f8f8fa;
-            --text: #111115;
-            --muted: #52525b;
-            --accent: #4f46e5;
-            --accent-soft: #4338ca;
-            --border: #dcdce2;
-            --btn-bg: #f0f0f4;
-            --btn-border: #d4d4dc;
-            --tag-bg: rgba(79, 70, 229, 0.1);
-            --glow: none;
-            --btn-glow: none;
-        }
+ul { list-style:none; margin-top:32px; border-top:1px solid var(--line); }
+li a {
+    display:flex; align-items:center; gap:14px; padding:18px 2px;
+    color:var(--text); text-decoration:none; font-size:19px; font-weight:600;
+    border-bottom:1px solid var(--line);
+}
+li i { width:24px; text-align:center; font-size:20px; }
+li small { margin-left:auto; color:var(--muted); font-size:14px; font-weight:400; }
+li a:hover, li a:hover i { color:var(--accent); }
 
-        body[data-theme="neon"] {
-            --bg: #090514;
-            --card: #140b29;
-            --drawer: #100822;
-            --text: #fdf4ff;
-            --muted: #d8b4fe;
-            --accent: #ec4899;
-            --accent-soft: #f472b6;
-            --border: #581c87;
-            --btn-bg: #22103d;
-            --btn-border: #701a75;
-            --tag-bg: rgba(236, 72, 153, 0.18);
-            --glow: 0 0 28px rgba(236, 72, 153, 0.28), 0 0 60px rgba(168, 85, 247, 0.16);
-            --btn-glow: 0 0 16px rgba(236, 72, 153, 0.25);
-        }
+main { position:relative; }
+.tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.tags span { border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:14px; transform:rotate(-2deg); }
+.tags span:nth-child(2) { transform:rotate(1.5deg); }
+.tags span:nth-child(3) { transform:rotate(-1deg); }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+button { font:inherit; color:inherit; cursor:pointer; }
+#menu { position:fixed; top:14px; left:14px; z-index:2; width:40px; height:40px; background:var(--bg); border:1px solid var(--line); border-radius:12px; }
+#shade { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:3; opacity:0; pointer-events:none; transition:opacity .25s; }
+#drawer { position:fixed; top:0; bottom:0; left:0; z-index:4; width:min(280px,84vw); overflow-y:auto; padding:16px; background:var(--bg); border-right:1px solid var(--line); transform:translateX(-101%); transition:transform .28s; }
+.open #drawer { transform:none; }
+.open #shade { opacity:1; pointer-events:auto; }
+#drawer button { display:flex; align-items:center; gap:12px; width:100%; padding:11px 8px; background:none; border:0; border-radius:8px; }
+#drawer #closeMenu { width:40px; margin-left:auto; justify-content:center; }
+#drawer h2 { font-size:14px; color:var(--muted); margin:16px 8px 6px; }
+#drawer [aria-pressed="true"] { color:var(--accent); font-weight:800; }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
+#lights { display:none; position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+[data-theme="neon"] #lights { display:block; }
+#lights b { position:absolute; width:6px; height:6px; border-radius:50%; background:#fff; box-shadow:0 0 12px 4px var(--c), 0 0 48px 18px var(--c); animation:float 7s ease-in-out infinite alternate; }
+#lights b.spark { animation:fade 1s forwards; }
+@keyframes float { to { transform:translate(18px,-34px); opacity:.45; } }
+@keyframes fade { to { transform:translateY(-30px) scale(.2); opacity:0; } }
+[data-theme="neon"] h1 { text-shadow:0 0 18px var(--accent); }
+[data-theme="neon"] .photo img, [data-theme="neon"] .tags span { box-shadow:0 0 18px rgba(255,95,176,.55); }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } #lights .spark { display:none; } }
 
-        .container {
-            position: relative;
-            max-width: 420px;
-            width: 100%;
-            background: var(--card);
-            border-radius: 24px;
-            padding: 22px 24px 32px;
-            text-align: center;
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), var(--glow);
-            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
-        }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .menu-trigger {
-            background: var(--btn-bg);
-            color: var(--text);
-            border: 1px solid var(--btn-border);
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            box-shadow: var(--btn-glow);
-            transition: all 0.2s ease, box-shadow 0.25s ease;
-        }
-
-        .menu-trigger:hover {
-            border-color: var(--accent);
-            box-shadow: var(--btn-glow);
-        }
-
-        /* Plakietka passy (Streak) w prawym górnym rogu karty */
-        .streak-badge {
-            background: var(--btn-bg);
-            color: var(--text);
-            border: 1px solid var(--btn-border);
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            box-shadow: var(--btn-glow);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
-        }
-
-        .streak-badge:hover {
-            transform: scale(1.04);
-            border-color: #f97316;
-        }
-
-        .streak-badge i {
-            color: #f97316;
-            font-size: 14px;
-            filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.45));
-        }
-
-        /* Wysuwane menu boczne */
-        .drawer-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(3px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-            z-index: 90;
-        }
-
-        .drawer-backdrop.is-open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .drawer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100vh;
-            width: min(300px, 84vw);
-            background: var(--drawer);
-            border-right: 1px solid var(--border);
-            padding: 20px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            text-align: left;
-            transform: translateX(-100%);
-            box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55), var(--glow);
-            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease;
-            z-index: 100;
-            overflow-y: auto;
-        }
-
-        .drawer.is-open {
-            transform: translateX(0);
-        }
-
-        .drawer-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .drawer-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            font-size: 15px;
-        }
-
-        .drawer-brand img {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid var(--accent);
-        }
-
-        .drawer-close {
-            background: transparent;
-            color: var(--muted);
-            border: 1px solid transparent;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            transition: all 0.2s ease;
-        }
-
-        .drawer-close:hover {
-            color: var(--text);
-            background: var(--btn-bg);
-            border-color: var(--btn-border);
-        }
-
-        .drawer-section-title {
-            font-size: 11.5px;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--muted);
-            font-weight: 700;
-            margin-bottom: 8px;
-            padding-left: 6px;
-        }
-
-        .drawer-list {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .drawer-item {
-            position: relative;
-            width: 100%;
-            background: transparent;
-            color: var(--text);
-            border: 1px solid transparent;
-            padding: 10px 12px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-align: left;
-            transition: all 0.2s ease;
-        }
-
-        .drawer-item i {
-            width: 18px;
-            text-align: center;
-            color: var(--muted);
-            transition: color 0.2s ease;
-        }
-
-        .drawer-item:hover {
-            background: var(--btn-bg);
-            border-color: var(--btn-border);
-        }
-
-        .drawer-item:hover i {
-            color: var(--accent-soft);
-        }
-
-        .drawer-item.is-active {
-            background: var(--btn-bg);
-            border-color: var(--btn-border);
-            color: var(--text);
-            box-shadow: var(--btn-glow);
-        }
-
-        .drawer-item.is-active::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 7px;
-            bottom: 7px;
-            width: 3px;
-            border-radius: 999px;
-            background: var(--accent);
-        }
-
-        .drawer-item.is-active i {
-            color: var(--accent-soft);
-        }
-
-        .drawer-divider {
-            height: 1px;
-            background: var(--border);
-            margin: 2px 0;
-        }
-
-        .avatar {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--accent);
-            margin-bottom: 14px;
-            cursor: zoom-in;
-            box-shadow: var(--btn-glow);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .avatar:hover {
-            transform: scale(1.05);
-        }
-
-        h1 {
-            font-size: 26px;
-            margin-bottom: 6px;
-        }
-
-        .bio {
-            color: var(--muted);
-            font-size: 15px;
-            line-height: 1.5;
-            margin-bottom: 16px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 24px;
-        }
-
-        .tag {
-            background: var(--tag-bg);
-            color: var(--accent-soft);
-            border: 1px solid var(--border);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 11px;
-            border-radius: 999px;
-            box-shadow: var(--btn-glow);
-        }
-
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .btn {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--text);
-            background: var(--btn-bg);
-            padding: 14px;
-            border-radius: 14px;
-            font-weight: 600;
-            font-size: 15px;
-            border: 1px solid var(--btn-border);
-            box-shadow: var(--btn-glow);
-            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-                        background-color 0.25s ease,
-                        border-color 0.25s ease,
-                        box-shadow 0.25s ease,
-                        color 0.25s ease;
-        }
-
-        .btn i {
-            font-size: 18px;
-            transition: transform 0.25s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px) scale(1.02);
-            color: #ffffff;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), var(--btn-glow);
-        }
-
-        .btn:hover i {
-            transform: scale(1.15) rotate(-4deg);
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn.tt:hover {
-            background: #ff0050;
-            border-color: #ff0050;
-        }
-
-        .btn.yt:hover {
-            background: #ff0000;
-            border-color: #ff0000;
-        }
-
-        .btn.ig:hover {
-            background: #d62976;
-            border-color: #d62976;
-        }
-
-        /* Podgląd awatara */
-        .avatar-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            z-index: 110;
-        }
-
-        .avatar-modal.is-open {
-            display: flex;
-        }
-
-        .avatar-modal-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 16px;
-            max-width: 340px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--glow);
-        }
-
-        .avatar-modal-box img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 14px;
-            display: block;
-            margin-bottom: 12px;
-        }
-
-        .modal-close-btn {
-            background: var(--btn-bg);
-            color: var(--text);
-            border: 1px solid var(--btn-border);
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .modal-close-btn:hover {
-            border-color: var(--accent);
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: var(--accent);
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), var(--btn-glow);
-            z-index: 120;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* Skalowanie na małe ekrany */
-        @media (max-width: 380px) {
-            body {
-                padding: 12px;
-            }
-
-            .container {
-                padding: 16px 16px 24px;
-                border-radius: 20px;
-            }
-
-            .avatar {
-                width: 82px;
-                height: 82px;
-            }
-
-            h1 {
-                font-size: 22px;
-            }
-
-            .bio {
-                font-size: 14px;
-            }
-
-            .btn {
-                padding: 12px;
-                font-size: 14px;
-            }
-        }
-    </style>
+dialog { margin:auto; border:0; background:none; max-width:min(360px, 90vw); }
+dialog img { width:100%; border-radius:20px; display:block; cursor:zoom-out; }
+dialog::backdrop { background:rgba(0,0,0,0.85); }
+#fact { display:block; width:100%; margin-top:24px; padding:16px; text-align:left; background:none; border:2px dashed var(--line); border-radius:16px; font-size:17px; font-weight:600; line-height:1.4; }
+[data-theme="neon"] #fact { box-shadow:0 0 18px rgba(139,92,246,.5); }
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="card-header">
-            <button type="button" class="menu-trigger" id="openDrawerBtn" title="Otwórz menu" aria-label="Otwórz menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+<div id="lights" aria-hidden="true"></div>
+<button type="button" id="menu" aria-label="Otwórz menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+<div id="shade"></div>
+<aside id="drawer" aria-label="Menu" inert>
+    <button type="button" id="closeMenu" aria-label="Zamknij menu"><i class="fa-solid fa-xmark"></i></button>
+    <h2>Motyw</h2>
+    <button type="button" data-set="dark"><i class="fa-solid fa-moon"></i>Ciemny</button>
+    <button type="button" data-set="light"><i class="fa-solid fa-sun"></i>Jasny</button>
+    <button type="button" data-set="neon"><i class="fa-solid fa-wand-magic-sparkles"></i>Neon</button>
+    <h2>Akcje</h2>
+    <button type="button" id="zoom"><i class="fa-regular fa-image"></i>Podgląd awatara</button>
+    <button type="button" id="copy"><i class="fa-solid fa-link"></i><span aria-live="polite">Kopiuj link</span></button>
+</aside>
+<main>
+    <button type="button" class="photo" id="photo" aria-label="Powiększ zdjęcie">
+        <img src="avatar.jpeg" alt="Kacper">
+    </button>
 
-            <button type="button" class="streak-badge" id="streakBadge" title="Twoja passa odwiedzin">
-                <i class="fa-solid fa-fire"></i>
-                <span id="streakText">1 dzień</span>
-            </button>
-        </div>
+    <h1>Kacper</h1>
+    <p>Cześć! Jestem Kacper i lubię technologię :)</p>
+    <div class="tags"><span>💻 Technologia</span><span>📱 Gadżety</span><span>🎮 Gaming</span></div>
+    <button type="button" id="fact" aria-live="polite">🧠 Daj ciekawostkę</button>
 
-        <img src="avatar.jpeg" alt="Kacper" class="avatar" id="avatarThumb" title="Kliknij, aby powiększyć">
+    <ul>
+        <li><a href="https://www.tiktok.com/@kacpertech333?_r=1&_t=ZN-9CQJm7dqZfi" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-tiktok"></i>TikTok<small>@kacpertech333</small></a></li>
+        <li><a href="https://youtube.com/@kzcjec_333-u5x" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-youtube"></i>YouTube<small>@kzcjec_333-u5x</small></a></li>
+        <li><a href="https://www.instagram.com/chyba.kacper?lqvp=MWQxd20xY2p3Y2ViYQ=" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram"></i>Instagram<small>@chyba.kacper</small></a></li>
+    </ul>
+    <p id="followers" hidden style="margin-top:24px"><strong style="font-size:40px"></strong> obserwujących na TikToku</p>
 
-        <h1>Kacper</h1>
+</main>
 
-        <p class="bio">Cześć! Jestem Kacper i lubię technologię :)</p>
+<dialog id="big">
+    <img src="avatar.jpeg" alt="Kacper, powiększone zdjęcie">
+</dialog>
 
-        <div class="tags">
-            <span class="tag">💻 Technologia</span>
-            <span class="tag">📱 Gadżety</span>
-            <span class="tag">🤖 AI</span>
-        </div>
+<script>
+const themes = document.querySelectorAll('[data-set]');
 
-        <div class="links">
-            <a href="https://www.tiktok.com/@chyba_kacper333" target="_blank" rel="noopener noreferrer" class="btn tt">
-                <i class="fa-brands fa-tiktok"></i>
-                <span>TikTok</span>
-            </a>
-            <a href="https://youtube.com/@kzcjec_333-u5x" target="_blank" rel="noopener noreferrer" class="btn yt">
-                <i class="fa-brands fa-youtube"></i>
-                <span>YouTube</span>
-            </a>
-            <a href="https://www.instagram.com/chyba.kacper?lqvp=MWQxd20xY2p3Y2ViYQ=" target="_blank" rel="noopener noreferrer" class="btn ig">
-                <i class="fa-brands fa-instagram"></i>
-                <span>Instagram</span>
-            </a>
-        </div>
-    </div>
+function setTheme(name) {
+    document.body.dataset.theme = name;
+    themes.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === name));
+    try { localStorage.setItem('kacper-theme', name); } catch (e) {}
+}
 
-    <!-- Tło przyciemnione pod menu boczne -->
-    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+let saved = 'dark';
+try { saved = localStorage.getItem('kacper-theme') || 'dark'; } catch (e) {}
+setTheme(saved);
+themes.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.set)));
 
-    <!-- Wysuwane menu boczne -->
-    <aside class="drawer" id="sideDrawer" aria-label="Menu opcji">
-        <div class="drawer-top">
-            <div class="drawer-brand">
-                <img src="avatar.jpeg" alt="Kacper">
-                <span>Kacper</span>
-            </div>
-            <button type="button" class="drawer-close" id="closeDrawerBtn" title="Zamknij menu" aria-label="Zamknij menu">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
+const big = document.getElementById('big');
+document.getElementById('photo').addEventListener('click', () => big.showModal());
+big.addEventListener('click', () => big.close());
 
-        <div>
-            <div class="drawer-section-title">Motyw</div>
-            <div class="drawer-list">
-                <button type="button" class="drawer-item" data-theme-btn="dark">
-                    <i class="fa-solid fa-moon"></i>
-                    <span>Ciemny</span>
-                </button>
-                <button type="button" class="drawer-item" data-theme-btn="light">
-                    <i class="fa-solid fa-sun"></i>
-                    <span>Jasny</span>
-                </button>
-                <button type="button" class="drawer-item" data-theme-btn="neon">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <span>Neon</span>
-                </button>
-            </div>
-        </div>
+const menu = document.getElementById('menu');
+const drawer = document.getElementById('drawer');
+function toggle(open) {
+    document.body.classList.toggle('open', open);
+    drawer.inert = !open;
+    menu.setAttribute('aria-expanded', open);
+}
+menu.addEventListener('click', () => toggle(true));
+document.getElementById('closeMenu').addEventListener('click', () => toggle(false));
+document.getElementById('shade').addEventListener('click', () => toggle(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+document.getElementById('zoom').addEventListener('click', () => { toggle(false); big.showModal(); });
 
-        <div class="drawer-divider"></div>
+const label = document.querySelector('#copy span');
+document.getElementById('copy').addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(location.href);
+        label.textContent = 'Skopiowano';
+    } catch (e) {
+        label.textContent = 'Nie udało się skopiować';
+    }
+    setTimeout(() => label.textContent = 'Kopiuj link', 2000);
+});
 
-        <div>
-            <div class="drawer-section-title">Akcje</div>
-            <div class="drawer-list">
-                <button type="button" class="drawer-item" id="openAvatarBtn">
-                    <i class="fa-regular fa-image"></i>
-                    <span>Podgląd awatara</span>
-                </button>
-                <button type="button" class="drawer-item" id="copyUrlBtn">
-                    <i class="fa-solid fa-link"></i>
-                    <span>Kopiuj link</span>
-                </button>
-            </div>
-        </div>
-    </aside>
+// punkty świetlne (widoczne tylko w neonie)
+const lights = document.getElementById('lights');
+const colors = ['#ff3da5', '#8b5cf6', '#22d3ee'];
+function dot(x, y, i) {
+    const b = document.createElement('b');
+    b.style.left = x; b.style.top = y;
+    b.style.setProperty('--c', colors[i % 3] + '88');
+    lights.appendChild(b);
+    return b;
+}
+for (let i = 0; i < 14; i++) {
+    dot(Math.random() * 100 + '%', Math.random() * 100 + '%', i).style.animationDelay = -Math.random() * 7 + 's';
+}
+let n = 0, last = 0;
+function spark(e) {
+    if (document.body.dataset.theme !== 'neon' || Date.now() - last < 60) return;
+    last = Date.now();
+    const b = dot(e.clientX + 'px', e.clientY + 'px', n++);
+    b.className = 'spark';
+    setTimeout(() => b.remove(), 1000);
+}
+addEventListener('pointerdown', spark);
+addEventListener('pointermove', spark);
 
-    <!-- Modal podglądu awatara -->
-    <div class="avatar-modal" id="avatarModal">
-        <div class="avatar-modal-box">
-            <img src="avatar.jpeg" alt="Kacper">
-            <button type="button" class="modal-close-btn" id="closeAvatarBtn">Zamknij</button>
-        </div>
-    </div>
+const hour = new Date().getHours();
+document.querySelector('h1 + p').textContent =
+    (hour >= 18 || hour < 5 ? 'Dobry wieczór' : 'Cześć') + '! Jestem Kacper i lubię technologię :)';
 
-    <div class="toast" id="toastBox">Skopiowano link do schowka!</div>
+let taps = 0, timer, busy = false;
+document.querySelector('h1').addEventListener('click', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => taps = 0, 900);
+    if (++taps < 5 || busy) return;
+    taps = 0; busy = true;
+    document.querySelector('main').animate([{ transform:'rotate(0)' }, { transform:'rotate(360deg)' }], { duration:900, easing:'ease-in-out' });
+    const icons = ['🎮', '📱', '💻', '🔥', '🕹️', '🎧'];
+    for (let i = 0; i < 60; i++) {
+        const el = document.createElement('span');
+        el.textContent = icons[i % icons.length];
+        el.style.cssText = 'position:fixed;top:-40px;z-index:5;pointer-events:none;font-size:28px;left:' + Math.random() * 95 + 'vw';
+        document.body.appendChild(el);
+        el.animate([{ transform:'none' }, { transform:'translateY(110vh) rotate(' + (Math.random() * 720 - 360) + 'deg)' }],
+            { duration:1500 + Math.random() * 1500, delay:Math.random() * 900, fill:'forwards' }).onfinish = () => el.remove();
+    }
+    setTimeout(() => busy = false, 4000);
+});
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const THEME_KEY = 'kacper-theme';
-            const themeBtns = document.querySelectorAll('[data-theme-btn]');
-
-            function applyTheme(theme) {
-                document.body.setAttribute('data-theme', theme);
-                try {
-                    localStorage.setItem(THEME_KEY, theme);
-                } catch (e) {}
-                themeBtns.forEach(function (btn) {
-                    btn.classList.toggle('is-active', btn.getAttribute('data-theme-btn') === theme);
-                });
-            }
-
-            let initialTheme = 'dark';
-            try {
-                initialTheme = localStorage.getItem(THEME_KEY) || 'dark';
-            } catch (e) {}
-            applyTheme(initialTheme);
-
-            themeBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    applyTheme(btn.getAttribute('data-theme-btn'));
-                });
-            });
-
-            // Passa odwiedzin (Streak)
-            const STREAK_KEY = 'kacper-streak';
-            const streakText = document.getElementById('streakText');
-            const streakBadge = document.getElementById('streakBadge');
-
-            function getDayString(dateObj) {
-                const y = dateObj.getFullYear();
-                const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-                const d = String(dateObj.getDate()).padStart(2, '0');
-                return y + '-' + m + '-' + d;
-            }
-
-            function formatDays(count) {
-                return count === 1 ? '1 dzień' : count + ' dni';
-            }
-
-            function initStreak() {
-                const now = new Date();
-                const todayStr = getDayString(now);
-                const yesterday = new Date(now);
-                yesterday.setDate(yesterday.getDate() - 1);
-                const yesterdayStr = getDayString(yesterday);
-
-                let count = 1;
-                try {
-                    const saved = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
-                    if (saved && saved.lastDate) {
-                        if (saved.lastDate === todayStr) {
-                            count = saved.count || 1;
-                        } else if (saved.lastDate === yesterdayStr) {
-                            count = (saved.count || 1) + 1;
-                        } else {
-                            count = 1;
-                        }
-                    }
-                    localStorage.setItem(STREAK_KEY, JSON.stringify({ count: count, lastDate: todayStr }));
-                } catch (e) {}
-
-                if (streakText) {
-                    streakText.textContent = formatDays(count);
-                }
-                return count;
-            }
-
-            const currentStreak = initStreak();
-
-            // Toast powiadomień
-            const toastBox = document.getElementById('toastBox');
-            let toastTimer;
-
-            function showToast(message) {
-                if (!toastBox) return;
-                toastBox.textContent = message || 'Skopiowano link do schowka!';
-                toastBox.classList.add('show');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(function () {
-                    toastBox.classList.remove('show');
-                }, 2500);
-            }
-
-            if (streakBadge) {
-                streakBadge.addEventListener('click', function () {
-                    showToast('Twoja passa odwiedzin: ' + formatDays(currentStreak) + ' z rzędu 🔥');
-                });
-            }
-
-            // Wysuwane menu boczne
-            const sideDrawer = document.getElementById('sideDrawer');
-            const drawerBackdrop = document.getElementById('drawerBackdrop');
-            const openDrawerBtn = document.getElementById('openDrawerBtn');
-            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
-
-            function openDrawer() {
-                if (sideDrawer) sideDrawer.classList.add('is-open');
-                if (drawerBackdrop) drawerBackdrop.classList.add('is-open');
-            }
-
-            function closeDrawer() {
-                if (sideDrawer) sideDrawer.classList.remove('is-open');
-                if (drawerBackdrop) drawerBackdrop.classList.remove('is-open');
-            }
-
-            if (openDrawerBtn) openDrawerBtn.addEventListener('click', openDrawer);
-            if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
-            if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
-
-            // Kopiowanie linku
-            const copyUrlBtn = document.getElementById('copyUrlBtn');
-            if (copyUrlBtn) {
-                copyUrlBtn.addEventListener('click', function () {
-                    const currentUrl = window.location.href;
-                    if (navigator.clipboard && window.isSecureContext) {
-                        navigator.clipboard.writeText(currentUrl).then(function () {
-                            showToast('Skopiowano link do schowka!');
-                        }).catch(function () {
-                            legacyCopy(currentUrl);
-                        });
-                    } else {
-                        legacyCopy(currentUrl);
-                    }
-                    closeDrawer();
-                });
-            }
-
-            function legacyCopy(text) {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                try {
-                    document.execCommand('copy');
-                    showToast('Skopiowano link do schowka!');
-                } catch (e) {}
-                document.body.removeChild(ta);
-            }
-
-            // Podgląd awatara
-            const avatarModal = document.getElementById('avatarModal');
-            const openAvatarBtn = document.getElementById('openAvatarBtn');
-            const avatarThumb = document.getElementById('avatarThumb');
-            const closeAvatarBtn = document.getElementById('closeAvatarBtn');
-
-            function showAvatarModal() {
-                closeDrawer();
-                if (avatarModal) avatarModal.classList.add('is-open');
-            }
-
-            function hideAvatarModal() {
-                if (avatarModal) avatarModal.classList.remove('is-open');
-            }
-
-            if (openAvatarBtn) openAvatarBtn.addEventListener('click', showAvatarModal);
-            if (avatarThumb) avatarThumb.addEventListener('click', showAvatarModal);
-            if (closeAvatarBtn) closeAvatarBtn.addEventListener('click', hideAvatarModal);
-
-            if (avatarModal) {
-                avatarModal.addEventListener('click', function (e) {
-                    if (e.target === avatarModal) hideAvatarModal();
-                });
-            }
-
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') {
-                    hideAvatarModal();
-                    closeDrawer();
-                }
-            });
-        });
-    </script>
+const facts = [
+    '🖱️ Pierwsza mysz do kompa była z drewna. Serio.',
+    '🦋 W 1947 w komputerze siedziała ćma. Wkleili ją do zeszytu jako „buga”.',
+    '🚀 Komputer z Apollo 11 miał jakieś 4 KB RAM. I doleciał na Księżyc.',
+    '☕ Jedna z pierwszych kamerek internetowych pilnowała, czy jest kawa.',
+    '🎮 Mario na początku nazywał się Jumpman.',
+    '💿 PlayStation powstało, bo Sony i Nintendo się nie dogadały.',
+    '📱 Pierwszy SMS to „Merry Christmas” z 1992 roku.',
+    '📺 Pierwszy film na YouTube to 19 sekund gościa w zoo.',
+    '🦷 Bluetooth ma nazwę po królu wikingów, Haraldzie Sinozębym.',
+    '🧱 Tetris powstał w ZSRR.',
+    '🔵 Niebieski ekran śmierci to znak rozpoznawczy Windowsa.',
+    '🐧 Maskotka Linuxa to pingwin Tux.',
+    "🌐 Pierwsza strona WWW nadal działa w sieci.",
+    "📧 Pierwszego maila z @ wysłał Ray Tomlinson w 1971.",
+    "😀 Pierwsze popularne emoji powstały w Japonii.",
+    "🔤 Układ QWERTY pochodzi z maszyn do pisania.",
+    "🐍 Snake zrobił szał na Nokii 6110.",
+    "👾 Space Invaders przyspiesza, bo im mniej wrogów, tym sprzętowi lżej.",
+    "🟡 Pac-Man miał przypominać pizzę bez kawałka.",
+    "🐢 Poziom 256 w Pac-Manie się psuje.",
+    "🍄 Chmury i krzaki w Super Mario Bros. to ten sam rysunek.",
+    "🦔 Sonic jest niebieski jak logo Segi.",
+    "🎮 Nintendo powstało w 1889 roku i robiło karty.",
+    "🕹️ Pong to jeden z pierwszych hitów na automatach.",
+    "🧟 Creeper w Minecrafcie powstał z nieudanej świni.",
+    "⛏️ Pierwszą wersję Minecrafta zrobił Notch w 2009.",
+    "🔫 Doom odpalano już nawet na teście ciążowym (po przeróbce).",
+    "📦 Game Boy był w kosmosie.",
+    "🏆 PlayStation 2 to jedna z najlepiej sprzedanych konsol w historii.",
+    "🐉 Pokémony wymyślił gość, który lubił zbierać owady.",
+    "🎵 Muzyka z Tetrisa to rosyjska piosenka ludowa.",
+    "🥚 Ukryte niespodzianki w grach to „easter eggi”.",
+    "🍎 Pierwsze logo Apple pokazywało Newtona pod jabłonią.",
+    "🪟 Windows miał się nazywać Interface Manager.",
+    "🔍 Google wzięło nazwę od liczby „googol”.",
+    "📦 Amazon zaczynał od książek.",
+    "🛒 eBay na początku nazywał się AuctionWeb.",
+    "💬 Na Twitterze limit 140 znaków wziął się z SMS-ów.",
+    "🎥 YouTube miał być na początku serwisem randkowym.",
+    "📸 Instagram wyrósł z aplikacji Burbn.",
+    "🎶 TikTok w Chinach ma siostrę o nazwie Douyin.",
+    "🔄 TikTok wchłonął aplikację Musical.ly.",
+    "👻 Snapchat na początku nazywał się Picaboo.",
+    "🤖 Android był planowany jako system do aparatów.",
+    "🍩 Stare wersje Androida miały nazwy słodyczy.",
+    "📱 Pierwszy telefon komórkowy z 1973 ważył około kilograma.",
+    "☎️ Motorola DynaTAC trafiła do sklepów w 1983.",
+    "📲 IBM Simon był smartfonem już w latach 90.",
+    "🍏 Pierwszego iPhone'a pokazano w 2007.",
+    "🔋 Telefon nie lubi upału, bateria szybciej się starzeje.",
+    "📷 Pierwszy aparat cyfrowy Kodaka ważył kilka kilo.",
+    "🖼️ Tamten aparat robił zdjęcia 0,01 megapiksela.",
+    "💾 Ikona zapisu to dyskietka.",
+    "📀 Dyskietka 3,5 cala mieściła 1,44 MB.",
+    "💿 Płyta CD mieści około 700 MB.",
+    "🗄️ Dysk 5 MB z 1956 ważył ponad tonę.",
+    "🔢 Komputer widzi wszystko jako zera i jedynki.",
+    "8️⃣ 1 bajt to 8 bitów.",
+    "📏 1 KiB to 1024 bajty.",
+    "🧮 Ada Lovelace pisała program, zanim powstał komputer.",
+    "🔐 Alan Turing pomagał łamać szyfr Enigmy.",
+    "🇵🇱 Enigmę jako pierwsi złamali Polacy.",
+    "🇵🇱 Jacek Karpiński zbudował w Polsce minikomputer K-202.",
+    "🧪 Jan Czochralski dał światu metodę robienia kryształów do chipów.",
+    "🏖️ Krzem do chipów pozyskuje się z piasku kwarcowego.",
+    "🔬 Tranzystor wynaleziono w 1947.",
+    "📈 Prawo Moore'a: liczba tranzystorów podwaja się co jakieś 2 lata.",
+    "🧠 GPU robi tysiące prostych rzeczy naraz.",
+    "❄️ Wentylator w PC ratuje procesor przed przegrzaniem.",
+    "🖥️ ENIAC zajmował cały duży pokój.",
+    "⌨️ Skrót Ctrl+Alt+Del wymyślił David Bradley.",
+    "📋 Kopiuj i wklej spopularyzował Larry Tesler.",
+    "🖱️ Mysz nazwano tak przez kabel jak ogon.",
+    "📶 Wi-Fi nie jest skrótem od „wireless fidelity”.",
+    "🌊 Większość internetu między kontynentami idzie kablami po dnie morza.",
+    "🦈 Te kable czasem interesują rekiny.",
+    "🛰️ GPS działa dzięki satelitom z bardzo dokładnymi zegarami.",
+    "⏱️ GPS musi uwzględniać teorię Einsteina.",
+    "🌍 Internet to nie to samo co WWW.",
+    "🕸️ WWW wymyślił Tim Berners-Lee.",
+    "🔒 Kłódka przy adresie to szyfrowanie, nie gwarancja uczciwej strony.",
+    "🔑 „123456” to jedno z najgorszych haseł.",
+    "🎣 Phishing to łowienie ludzi na fałszywe wiadomości.",
+    "🐛 Robak Morrisa z 1988 zapchał kawał internetu.",
+    "🤖 Słowo „robot” pochodzi z czeskiej sztuki.",
+    "♟️ Komputer Deep Blue pokonał Kasparowa w 1997.",
+    "🗣️ ELIZA gadała z ludźmi już w latach 60.",
+    "🚗 Nowe auto ma w sobie dziesiątki małych komputerów.",
+    "🔴 Łazik na Marsie słucha poleceń z opóźnieniem wielu minut.",
+    "🛸 Voyager 1 z 1977 nadal leci przez kosmos.",
+    "💳 Kod kreskowy pierwszy raz skasowali na paczce gumy.",
+    "🔳 Kod QR wymyślono w Japonii do części samochodowych.",
+    "📺 Pilot na podczerwień mrugnie w aparacie wielu telefonów.",
+    "🍿 Mikrofalówka wzięła się z roztopionego batonika przy radarze.",
+    "💡 LED zużywa dużo mniej prądu niż stara żarówka.",
+    "🎧 Redukcja szumów dodaje „antydźwięk”.",
+    "👆 Ekran telefonu czuje prąd z palca, dlatego zwykła rękawiczka nie działa.",
+    "🖨️ Drukarka 3D buduje rzeczy warstwa po warstwie.",
+    "🧲 Magnes potrafi namieszać w kompasie telefonu.",
+    "✈️ Tryb samolotowy wyłącza łączność, ale Wi-Fi często można włączyć."
+];
+let queue = [];
+const fact = document.getElementById('fact');
+fact.addEventListener('click', () => {
+    if (!queue.length) queue = [...facts].sort(() => Math.random() - 0.5);
+    fact.textContent = queue.pop();
+    fact.animate([{ transform:'scale(.92)' }, { transform:'scale(1.03)' }, { transform:'scale(1)' }], 250);
+});
+</script>
+<script>
+fetch('followers.json', { cache:'no-store' })
+    .then(r => r.json())
+    .then(d => {
+        const box = document.getElementById('followers');
+        box.querySelector('strong').textContent = d.followers.toLocaleString('pl-PL');
+        box.hidden = false;
+    })
+    .catch(() => {});
+</script>
 </body>
 </html>
