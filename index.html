@@ -319,7 +319,7 @@ fact.addEventListener('click', () => {
 });
 </script>
 <script>
-fetch('followers.json', { cache:'no-store' })
+fetch('https://raw.githubusercontent.com/ChybaKacper/ChybaKacper.github.io/main/followers.json', { cache:'no-store' })
     .then(r => r.json())
     .then(d => {
         const box = document.getElementById('followers');
