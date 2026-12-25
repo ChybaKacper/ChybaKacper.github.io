@@ -24,7 +24,7 @@ body {
     font-family:"Bricolage Grotesque", system-ui, sans-serif;
     min-height:100vh; padding:80px 24px 32px;
 }
-main { max-width:400px; margin:0 auto; }
+main { max-width:400px; margin:0 auto; position:relative; }
 
 .photo { background:none; border:0; cursor:zoom-in; display:block; margin-bottom:20px; }
 .photo img { width:120px; height:120px; object-fit:cover; border-radius:28px; display:block; transform:rotate(-3deg); }
@@ -43,7 +43,6 @@ li i { width:24px; text-align:center; font-size:20px; }
 li small { margin-left:auto; color:var(--muted); font-size:14px; font-weight:400; }
 li a:hover, li a:hover i { color:var(--accent); }
 
-main { position:relative; }
 .tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
 .tags span { border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:14px; transform:rotate(-2deg); }
 .tags span:nth-child(2) { transform:rotate(1.5deg); }
@@ -104,32 +103,31 @@ dialog::backdrop { background:rgba(0,0,0,0.85); }
     <button type="button" id="fact" aria-live="polite">🧠 Daj ciekawostkę</button>
 
     <ul id="links"></ul>
-<script>
-// Tu wrzucasz linki. Linijka z // na początku jest ukryta.
-const links = [
-    'https://www.tiktok.com/@kacpertech333',
-    // 'https://youtube.com/@kzcjec_333-u5x',
-    // 'https://www.instagram.com/chyba.kacper',
-];
-const known = { tiktok:'TikTok', youtube:'YouTube', instagram:'Instagram' };
-links.forEach(url => {
-    const u = new URL(url);
-    const domain = u.hostname.replace('www.', '').split('.')[0];
-    const nick = u.pathname.split('/').filter(Boolean)[0] || '';
-    const a = document.createElement('a');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.innerHTML = '<i class="' + (known[domain] ? 'fa-brands fa-' + domain : 'fa-solid fa-link') + '"></i>';
-    a.append(known[domain] || domain);
-    const small = document.createElement('small');
-    small.textContent = nick && '@' + nick.replace('@', '');
-    a.append(small);
-    const li = document.createElement('li');
-    li.append(a);
-    document.getElementById('links').append(li);
-});
-</script>
+    <script>
+    // Tu wrzucasz linki. Linijka z // na początku jest ukryta.
+    const links = [
+        'https://www.tiktok.com/@kacpertech333',
+        // 'https://youtube.com/@kzcjec_333-u5x',
+        // 'https://www.instagram.com/chyba.kacper',
+    ];
+    const known = { tiktok:'TikTok', youtube:'YouTube', instagram:'Instagram' };
+    links.forEach(url => {
+        const u = new URL(url);
+        const domain = u.hostname.replace('www.', '').split('.')[0];
+        const nick = u.pathname.split('/').filter(Boolean)[0] || '';
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.innerHTML = '<i class="' + (known[domain] ? 'fa-brands fa-' + domain : 'fa-solid fa-link') + '"></i>';
+        a.append(known[domain] || domain);
+        const small = document.createElement('small');
+        small.textContent = nick && '@' + nick.replace('@', '');
+        a.append(small);
+        const li = document.createElement('li');
+        li.append(a);
+        document.getElementById('links').append(li);
+    });
+    </script>
     <p id="followers" hidden style="margin-top:24px"><strong style="font-size:40px"></strong> obserwujących na TikToku</p>
-
 </main>
 
 <dialog id="big">
@@ -238,94 +236,94 @@ const facts = [
     '🧱 Tetris powstał w ZSRR.',
     '🔵 Niebieski ekran śmierci to znak rozpoznawczy Windowsa.',
     '🐧 Maskotka Linuxa to pingwin Tux.',
-    "🌐 Pierwsza strona WWW nadal działa w sieci.",
-    "📧 Pierwszego maila z @ wysłał Ray Tomlinson w 1971.",
-    "😀 Pierwsze popularne emoji powstały w Japonii.",
-    "🔤 Układ QWERTY pochodzi z maszyn do pisania.",
-    "🐍 Snake zrobił szał na Nokii 6110.",
-    "👾 Space Invaders przyspiesza, bo im mniej wrogów, tym sprzętowi lżej.",
-    "🟡 Pac-Man miał przypominać pizzę bez kawałka.",
-    "🐢 Poziom 256 w Pac-Manie się psuje.",
-    "🍄 Chmury i krzaki w Super Mario Bros. to ten sam rysunek.",
-    "🦔 Sonic jest niebieski jak logo Segi.",
-    "🎮 Nintendo powstało w 1889 roku i robiło karty.",
-    "🕹️ Pong to jeden z pierwszych hitów na automatach.",
-    "🧟 Creeper w Minecrafcie powstał z nieudanej świni.",
-    "⛏️ Pierwszą wersję Minecrafta zrobił Notch w 2009.",
-    "🔫 Doom odpalano już nawet na teście ciążowym (po przeróbce).",
-    "📦 Game Boy był w kosmosie.",
-    "🏆 PlayStation 2 to jedna z najlepiej sprzedanych konsol w historii.",
-    "🐉 Pokémony wymyślił gość, który lubił zbierać owady.",
-    "🎵 Muzyka z Tetrisa to rosyjska piosenka ludowa.",
-    "🥚 Ukryte niespodzianki w grach to „easter eggi”.",
-    "🍎 Pierwsze logo Apple pokazywało Newtona pod jabłonią.",
-    "🪟 Windows miał się nazywać Interface Manager.",
-    "🔍 Google wzięło nazwę od liczby „googol”.",
-    "📦 Amazon zaczynał od książek.",
-    "🛒 eBay na początku nazywał się AuctionWeb.",
-    "💬 Na Twitterze limit 140 znaków wziął się z SMS-ów.",
-    "🎥 YouTube miał być na początku serwisem randkowym.",
-    "📸 Instagram wyrósł z aplikacji Burbn.",
-    "🎶 TikTok w Chinach ma siostrę o nazwie Douyin.",
-    "🔄 TikTok wchłonął aplikację Musical.ly.",
-    "👻 Snapchat na początku nazywał się Picaboo.",
-    "🤖 Android był planowany jako system do aparatów.",
-    "🍩 Stare wersje Androida miały nazwy słodyczy.",
-    "📱 Pierwszy telefon komórkowy z 1973 ważył około kilograma.",
-    "☎️ Motorola DynaTAC trafiła do sklepów w 1983.",
-    "📲 IBM Simon był smartfonem już w latach 90.",
-    "🍏 Pierwszego iPhone'a pokazano w 2007.",
-    "🔋 Telefon nie lubi upału, bateria szybciej się starzeje.",
-    "📷 Pierwszy aparat cyfrowy Kodaka ważył kilka kilo.",
-    "🖼️ Tamten aparat robił zdjęcia 0,01 megapiksela.",
-    "💾 Ikona zapisu to dyskietka.",
-    "📀 Dyskietka 3,5 cala mieściła 1,44 MB.",
-    "💿 Płyta CD mieści około 700 MB.",
-    "🗄️ Dysk 5 MB z 1956 ważył ponad tonę.",
-    "🔢 Komputer widzi wszystko jako zera i jedynki.",
-    "8️⃣ 1 bajt to 8 bitów.",
-    "📏 1 KiB to 1024 bajty.",
-    "🧮 Ada Lovelace pisała program, zanim powstał komputer.",
-    "🔐 Alan Turing pomagał łamać szyfr Enigmy.",
-    "🇵🇱 Enigmę jako pierwsi złamali Polacy.",
-    "🇵🇱 Jacek Karpiński zbudował w Polsce minikomputer K-202.",
-    "🧪 Jan Czochralski dał światu metodę robienia kryształów do chipów.",
-    "🏖️ Krzem do chipów pozyskuje się z piasku kwarcowego.",
-    "🔬 Tranzystor wynaleziono w 1947.",
-    "📈 Prawo Moore'a: liczba tranzystorów podwaja się co jakieś 2 lata.",
-    "🧠 GPU robi tysiące prostych rzeczy naraz.",
-    "❄️ Wentylator w PC ratuje procesor przed przegrzaniem.",
-    "🖥️ ENIAC zajmował cały duży pokój.",
-    "⌨️ Skrót Ctrl+Alt+Del wymyślił David Bradley.",
-    "📋 Kopiuj i wklej spopularyzował Larry Tesler.",
-    "🖱️ Mysz nazwano tak przez kabel jak ogon.",
-    "📶 Wi-Fi nie jest skrótem od „wireless fidelity”.",
-    "🌊 Większość internetu między kontynentami idzie kablami po dnie morza.",
-    "🦈 Te kable czasem interesują rekiny.",
-    "🛰️ GPS działa dzięki satelitom z bardzo dokładnymi zegarami.",
-    "⏱️ GPS musi uwzględniać teorię Einsteina.",
-    "🌍 Internet to nie to samo co WWW.",
-    "🕸️ WWW wymyślił Tim Berners-Lee.",
-    "🔒 Kłódka przy adresie to szyfrowanie, nie gwarancja uczciwej strony.",
-    "🔑 „123456” to jedno z najgorszych haseł.",
-    "🎣 Phishing to łowienie ludzi na fałszywe wiadomości.",
-    "🐛 Robak Morrisa z 1988 zapchał kawał internetu.",
-    "🤖 Słowo „robot” pochodzi z czeskiej sztuki.",
-    "♟️ Komputer Deep Blue pokonał Kasparowa w 1997.",
-    "🗣️ ELIZA gadała z ludźmi już w latach 60.",
-    "🚗 Nowe auto ma w sobie dziesiątki małych komputerów.",
-    "🔴 Łazik na Marsie słucha poleceń z opóźnieniem wielu minut.",
-    "🛸 Voyager 1 z 1977 nadal leci przez kosmos.",
-    "💳 Kod kreskowy pierwszy raz skasowali na paczce gumy.",
-    "🔳 Kod QR wymyślono w Japonii do części samochodowych.",
-    "📺 Pilot na podczerwień mrugnie w aparacie wielu telefonów.",
-    "🍿 Mikrofalówka wzięła się z roztopionego batonika przy radarze.",
-    "💡 LED zużywa dużo mniej prądu niż stara żarówka.",
-    "🎧 Redukcja szumów dodaje „antydźwięk”.",
-    "👆 Ekran telefonu czuje prąd z palca, dlatego zwykła rękawiczka nie działa.",
-    "🖨️ Drukarka 3D buduje rzeczy warstwa po warstwie.",
-    "🧲 Magnes potrafi namieszać w kompasie telefonu.",
-    "✈️ Tryb samolotowy wyłącza łączność, ale Wi-Fi często można włączyć."
+    '🌐 Pierwsza strona WWW nadal działa w sieci.',
+    '📧 Pierwszego maila z @ wysłał Ray Tomlinson w 1971.',
+    '😀 Pierwsze popularne emoji powstały w Japonii.',
+    '🔤 Układ QWERTY pochodzi z maszyn do pisania.',
+    '🐍 Snake zrobił szał na Nokii 6110.',
+    '👾 Space Invaders przyspiesza, bo im mniej wrogów, tym sprzętowi lżej.',
+    '🟡 Pac-Man miał przypominać pizzę bez kawałka.',
+    '🐢 Poziom 256 w Pac-Manie się psuje.',
+    '🍄 Chmury i krzaki w Super Mario Bros. to ten sam rysunek.',
+    '🦔 Sonic jest niebieski jak logo Segi.',
+    '🎮 Nintendo powstało w 1889 roku i robiło karty.',
+    '🕹️ Pong to jeden z pierwszych hitów na automatach.',
+    '🧟 Creeper w Minecrafcie powstał z nieudanej świni.',
+    '⛏️ Pierwszą wersję Minecrafta zrobił Notch w 2009.',
+    '🔫 Doom odpalano już nawet na teście ciążowym (po przeróbce).',
+    '📦 Game Boy był w kosmosie.',
+    '🏆 PlayStation 2 to jedna z najlepiej sprzedanych konsol w historii.',
+    '🐉 Pokémony wymyślił gość, który lubił zbierać owady.',
+    '🎵 Muzyka z Tetrisa to rosyjska piosenka ludowa.',
+    '🥚 Ukryte niespodzianki w grach to „easter eggi”.',
+    '🍎 Pierwsze logo Apple pokazywało Newtona pod jabłonią.',
+    '🪟 Windows miał się nazywać Interface Manager.',
+    '🔍 Google wzięło nazwę od liczby „googol”.',
+    '📦 Amazon zaczynał od książek.',
+    '🛒 eBay na początku nazywał się AuctionWeb.',
+    '💬 Na Twitterze limit 140 znaków wziął się z SMS-ów.',
+    '🎥 YouTube miał być na początku serwisem randkowym.',
+    '📸 Instagram wyrósł z aplikacji Burbn.',
+    '🎶 TikTok w Chinach ma siostrę o nazwie Douyin.',
+    '🔄 TikTok wchłonął aplikację Musical.ly.',
+    '👻 Snapchat na początku nazywał się Picaboo.',
+    '🤖 Android był planowany jako system do aparatów.',
+    '🍩 Stare wersje Androida miały nazwy słodyczy.',
+    '📱 Pierwszy telefon komórkowy z 1973 ważył około kilograma.',
+    '☎️ Motorola DynaTAC trafiła do sklepów w 1983.',
+    '📲 IBM Simon był smartfonem już w latach 90.',
+    '🍏 Pierwszego iPhone\'a pokazano w 2007.',
+    '🔋 Telefon nie lubi upału, bateria szybciej się starzeje.',
+    '📷 Pierwszy aparat cyfrowy Kodaka ważył kilka kilo.',
+    '🖼️ Tamten aparat robił zdjęcia 0,01 megapiksela.',
+    '💾 Ikona zapisu to dyskietka.',
+    '📀 Dyskietka 3,5 cala mieściła 1,44 MB.',
+    '💿 Płyta CD mieści około 700 MB.',
+    '🗄️ Dysk 5 MB z 1956 ważył ponad tonę.',
+    '🔢 Komputer widzi wszystko jako zera i jedynki.',
+    '8️⃣ 1 bajt to 8 bitów.',
+    '📏 1 KiB to 1024 bajty.',
+    '🧮 Ada Lovelace pisała program, zanim powstał komputer.',
+    '🔐 Alan Turing pomagał łamać szyfr Enigmy.',
+    '🇵🇱 Enigmę jako pierwsi złamali Polacy.',
+    '🇵🇱 Jacek Karpiński zbudował w Polsce minikomputer K-202.',
+    '🧪 Jan Czochralski dał światu metodę robienia kryształów do chipów.',
+    '🏖️ Krzem do chipów pozyskuje się z piasku kwarcowego.',
+    '🔬 Tranzystor wynaleziono w 1947.',
+    '📈 Prawo Moore\'a: liczba tranzystorów podwaja się co jakieś 2 lata.',
+    '🧠 GPU robi tysiące prostych rzeczy naraz.',
+    '❄️ Wentylator w PC ratuje procesor przed przegrzaniem.',
+    '🖥️ ENIAC zajmował cały duży pokój.',
+    '⌨️ Skrót Ctrl+Alt+Del wymyślił David Bradley.',
+    '📋 Kopiuj i wklej spopularyzował Larry Tesler.',
+    '🖱️ Mysz nazwano tak przez kabel jak ogon.',
+    '📶 Wi-Fi nie jest skrótem od „wireless fidelity”.',
+    '🌊 Większość internetu między kontynentami idzie kablami po dnie morza.',
+    '🦈 Te kable czasem interesują rekiny.',
+    '🛰️ GPS działa dzięki satelitom z bardzo dokładnymi zegarami.',
+    '⏱️ GPS musi uwzględniać teorię Einsteina.',
+    '🌍 Internet to nie to samo co WWW.',
+    '🕸️ WWW wymyślił Tim Berners-Lee.',
+    '🔒 Kłódka przy adresie to szyfrowanie, nie gwarancja uczciwej strony.',
+    '🔑 „123456” to jedno z najgorszych haseł.',
+    '🎣 Phishing to łowienie ludzi na fałszywe wiadomości.',
+    '🐛 Robak Morrisa z 1988 zapchał kawał internetu.',
+    '🤖 Słowo „robot” pochodzi z czeskiej sztuki.',
+    '♟️ Komputer Deep Blue pokonał Kasparowa w 1997.',
+    '🗣️ ELIZA gadała z ludźmi już w latach 60.',
+    '🚗 Nowe auto ma w sobie dziesiątki małych komputerów.',
+    '🔴 Łazik na Marsie słucha poleceń z opóźnieniem wielu minut.',
+    '🛸 Voyager 1 z 1977 nadal leci przez kosmos.',
+    '💳 Kod kreskowy pierwszy raz skasowali na paczce gumy.',
+    '🔳 Kod QR wymyślono w Japonii do części samochodowych.',
+    '📺 Pilot na podczerwień mrugnie w aparacie wielu telefonów.',
+    '🍿 Mikrofalówka wzięła się z roztopionego batonika przy radarze.',
+    '💡 LED zużywa dużo mniej prądu niż stara żarówka.',
+    '🎧 Redukcja szumów dodaje „antydźwięk”.',
+    '👆 Ekran telefonu czuje prąd z palca, dlatego zwykła rękawiczka nie działa.',
+    '🖨️ Drukarka 3D buduje rzeczy warstwa po warstwie.',
+    '🧲 Magnes potrafi namieszać w kompasie telefonu.',
+    '✈️ Tryb samolotowy wyłącza łączność, ale Wi-Fi często można włączyć.'
 ];
 let queue = [];
 const fact = document.getElementById('fact');
@@ -343,7 +341,7 @@ fetch('https://raw.githubusercontent.com/ChybaKacper/ChybaKacper.github.io/main/
         box.querySelector('strong').textContent = d.followers.toLocaleString('pl-PL');
         box.hidden = false;
 
-        const goal = 200;
+        const goal = 250;
         const days = Math.ceil((new Date(2027, 0, 1) - new Date()) / 86400000);
         const extra = document.createElement('div');
         extra.style.marginTop = '12px';
@@ -352,12 +350,11 @@ fetch('https://raw.githubusercontent.com/ChybaKacper/ChybaKacper.github.io/main/
         bar.max = goal;
         bar.value = d.followers;
         extra.querySelector('p').textContent = d.followers >= goal
-            ? '🎉 Cel 200 zdobyty!'
+            ? '🎉 Cel ' + goal + ' zdobyty!'
             : 'Cel: ' + goal + '. Brakuje ' + (goal - d.followers) + (days > 0 ? ', dni do końca roku: ' + days : '');
         box.after(extra);
     })
     .catch(() => {});
 </script>
-
 </body>
 </html>
